@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,11 +10,13 @@
     html {
       scroll-behavior: smooth;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
@@ -30,6 +33,7 @@
       text-align: center;
       z-index: 100;
     }
+
     nav a {
       color: #fff;
       text-decoration: none;
@@ -37,6 +41,7 @@
       font-weight: 500;
       transition: color 0.3s ease;
     }
+
     nav a:hover {
       color: #38bdf8;
     }
@@ -47,13 +52,15 @@
       margin: 0 auto;
       padding: 20px;
     }
+
     section {
       background: #fff;
       margin: 25px 0;
       padding: 30px;
       border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
+
     h2 {
       border-bottom: 2px solid #38bdf8;
       padding-bottom: 8px;
@@ -67,6 +74,7 @@
       align-items: center;
       gap: 24px;
     }
+
     .profile img {
       width: 120px;
       height: 120px;
@@ -75,9 +83,11 @@
       border: 3px solid #38bdf8;
       transition: transform 0.3s ease;
     }
+
     .profile img:hover {
       transform: scale(1.05);
     }
+
     .social-links a {
       display: inline-block;
       margin-right: 12px;
@@ -93,10 +103,12 @@
       padding-left: 20px;
       margin-left: 10px;
     }
+
     .timeline-item {
       position: relative;
       margin-bottom: 20px;
     }
+
     .timeline-item::before {
       content: "";
       position: absolute;
@@ -107,6 +119,7 @@
       background: #0284c7;
       border-radius: 50%;
     }
+
     .timeline-date {
       font-size: 0.85rem;
       color: #64748b;
@@ -119,6 +132,7 @@
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 20px;
     }
+
     .project-card {
       border: 1px solid #e2e8f0;
       border-radius: 8px;
@@ -126,10 +140,12 @@
       background: #f8fafc;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
+
     .project-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
     }
+
     .project-role {
       display: inline-block;
       background: #e0f2fe;
@@ -139,12 +155,14 @@
       border-radius: 4px;
       margin: 8px 0;
     }
+
     .project-images {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin: 10px 0;
     }
+
     .project-images img {
       width: 100%;
       height: 110px;
@@ -153,13 +171,36 @@
       border: 1px solid #cbd5e1;
       transition: opacity 0.2s ease;
     }
+
     .project-images img:hover {
       opacity: 0.85;
     }
+
     .img-hint {
       font-size: 0.75rem;
       color: #64748b;
       margin-bottom: 8px;
+    }
+
+    /* 版本 B：技能標籤雲樣式 */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-tag {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .skill-tag:hover {
+      background: #0284c7;
+      color: #fff;
     }
 
     /* 響應式設計 (手機版 < 600px) */
@@ -168,16 +209,19 @@
         flex-direction: column;
         text-align: center;
       }
+
       nav a {
         margin: 0 8px;
         font-size: 0.9rem;
       }
+
       section {
         padding: 20px 15px;
       }
     }
   </style>
 </head>
+
 <body>
 
   <!-- 導覽列 -->
@@ -191,7 +235,9 @@
   <div class="container">
     <!-- 區塊一：個人資訊（記得最後要回來把 [你的姓名] 與 Email 改成真實資料） -->
     <section id="about" class="profile">
-      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><rect width='150' height='150' fill='%23cbd5e1'/><circle cx='75' cy='55' r='28' fill='%2364748b'/><path d='M30 135 C30 95, 120 95, 120 135' fill='%2364748b'/></svg>" alt="個人頭像">
+      <img
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><rect width='150' height='150' fill='%23cbd5e1'/><circle cx='75' cy='55' r='28' fill='%2364748b'/><path d='M30 135 C30 95, 120 95, 120 135' fill='%2364748b'/></svg>"
+        alt="個人頭像">
       <div>
         <h1>[鄒承洋]</h1>
         <p>[就讀輔仁大學醫學資訊與創新應用學士學位學程，熱愛音樂、電影]</p>
@@ -200,6 +246,18 @@
           <a href="https://github.com/Huanna-py" target="_blank">GitHub</a>
           <a href="https://www.instagram.com/chengyang_1102/" target="_blank">IG</a>
         </div>
+      </div>
+    </section>
+
+    <!-- 區塊：技能展示（版本 B：標籤雲） -->
+    <section id="skills">
+      <h2>專業技能</h2>
+      <div class="tag-cloud">
+        <span class="skill-tag"># 棒球</span>
+        <span class="skill-tag"># 電吉他</span>
+        <span class="skill-tag"># C 語言</span>
+        <span class="skill-tag"># Java</span>
+        <span class="skill-tag"># Git / GitHub</span>
       </div>
     </section>
 
@@ -252,11 +310,13 @@
         <div class="project-card">
           <h3>物理動手做：六大經典物理實驗與試算表自動化實作</h3>
           <span class="project-role">角色分工：實驗操作與誤差控制、數據處理、小組分工協作</span>
-          <p>運用 Google 試算表擴充功能與程式邏輯建置表單自動回覆與紀錄流程，並完成折射率、空氣柱共鳴、金屬比熱、透鏡成像、單雙狹縫及等電位線等六項實驗。在有限課堂時間內精準拆解步驟、排除器材突發狀況並降低量測誤差。</p>
+          <p>運用 Google 試算表擴充功能與程式邏輯建置表單自動回覆與紀錄流程，並完成折射率、空氣柱共鳴、金屬比熱、透鏡成像、單雙狹縫及等電位線等六項實驗。在有限課堂時間內精準拆解步驟、排除器材突發狀況並降低量測誤差。
+          </p>
         </div>
       </div>
     </section>
   </div>
 
 </body>
+
 </html>
