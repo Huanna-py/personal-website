@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>個人簡歷 | 你的名字</title>
+  <title>個人簡歷 | [鄒承洋]</title>
   <style>
-    /* 1. 平滑捲動與全域設定 */
+    /* 平滑捲動與全域設定 */
     html {
       scroll-behavior: smooth;
     }
@@ -61,7 +61,7 @@
       color: #0f172a;
     }
 
-    /* 2. 個人資訊區塊 */
+    /* 個人資訊區塊 */
     .profile {
       display: flex;
       align-items: center;
@@ -87,7 +87,82 @@
       font-weight: bold;
     }
 
-    /* 3. 響應式設計 (手機版 < 600px) */
+    /* 經歷時間軸 */
+    .timeline {
+      border-left: 3px solid #38bdf8;
+      padding-left: 20px;
+      margin-left: 10px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      background: #0284c7;
+      border-radius: 50%;
+    }
+    .timeline-date {
+      font-size: 0.85rem;
+      color: #64748b;
+      font-weight: bold;
+    }
+
+    /* 專案作品集卡片 */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      background: #f8fafc;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    .project-role {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin: 8px 0;
+    }
+    .project-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .project-images img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      transition: opacity 0.2s ease;
+    }
+    .project-images img:hover {
+      opacity: 0.85;
+    }
+    .img-hint {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    /* 響應式設計 (手機版 < 600px) */
     @media (max-width: 600px) {
       .profile {
         flex-direction: column;
@@ -105,7 +180,7 @@
 </head>
 <body>
 
-  <!-- 導覽列（點擊可平滑捲動至對應區塊） -->
+  <!-- 導覽列 -->
   <nav>
     <a href="#about">關於我</a>
     <a href="#skills">專業技能</a>
@@ -114,22 +189,73 @@
   </nav>
 
   <div class="container">
-    <!-- 區塊一：個人資訊 -->
+    <!-- 區塊一：個人資訊（記得最後要回來把 [你的姓名] 與 Email 改成真實資料） -->
     <section id="about" class="profile">
-      <!-- 使用內嵌 SVG 示意頭像，確保部署後圖片 100% 正常顯示，也可替換為自己的照片檔名如 avatar.jpg -->
       <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><rect width='150' height='150' fill='%23cbd5e1'/><circle cx='75' cy='55' r='28' fill='%2364748b'/><path d='M30 135 C30 95, 120 95, 120 135' fill='%2364748b'/></svg>" alt="個人頭像">
       <div>
         <h1>[鄒承洋]</h1>
-        <p>[輔大醫資大一，熱愛音樂]</p>
+        <p>[就讀輔仁大學醫學資訊與創新應用學士學位學程，熱愛音樂、電影]</p>
         <div class="social-links">
-          <a href="mailto:your.email@example.com">Email</a>
-          <a href="https://github.com/你的帳號" target="_blank">GitHub</a>
-          <a href="https://instagram.com/" target="_blank">IG</a>
+          <a href="mailto:ocean123456789boy@gmail.com">Email</a>
+          <a href="https://github.com/Huanna-py" target="_blank">GitHub</a>
+          <a href="https://www.instagram.com/chengyang_1102/" target="_blank">IG</a>
         </div>
       </div>
     </section>
 
-    <!-- 後續階段將在此處加入 技能、經歷 與 作品集 -->
+    <!-- 區塊二：工作 / 經歷時間軸 -->
+    <section id="experience">
+      <h2>經歷時間軸</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2026 - 至今｜大一</div>
+          <h3>全國性競賽參與與籌備</h3>
+          <p>參與「se4rch 青年查證挑戰賽」，培養資訊判讀與事實查核能力；目前正積極籌備報名「育秀盃」競賽。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">高中時期｜臺北市立陽明高中</div>
+          <h3>專題研究《熱與冷的博弈：溫度變化如何改變太陽能板發電效率》</h3>
+          <p>自製太陽能板升降溫測試裝置進行量化實驗，榮獲校內科展「團隊合作獎」及小論文比賽「優等」。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">高中時期｜臺北市立陽明高中</div>
+          <h3>棒壘社社員</h3>
+          <p>參與社團日常訓練，並代表出戰多場大大小小的棒壘球賽事，累積團隊默契與臨場應變經驗。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">國中時期</div>
+          <h3>小田園社社員 ＆ 班級副班長</h3>
+          <p>參與小田園社校內農事體驗與生態維護；擔任副班長期間負責每日點名、出缺席紀錄及放學門窗檢查，培養細心與高度責任感。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊三：專案作品集展示 -->
+    <section id="projects">
+      <h2>專案作品集</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>熱與冷的博弈：溫度變化如何改變太陽能板發電效率</h3>
+          <span class="project-role">角色分工：實驗設計、製作升降溫實驗裝置、文獻探討</span>
+          <div class="project-images">
+            <a href="solar.jpg" target="_blank" title="點擊查看實驗裝置大圖"><img src="solar.jpg" alt="太陽能板升降溫實驗裝置"></a>
+            <a href="poster.jpg" target="_blank" title="點擊查看專題海報大圖"><img src="poster.jpg" alt="專題研究海報"></a>
+          </div>
+          <p class="img-hint">（點擊圖片可檢視裝置與海報原圖）</p>
+          <p>設計並製作可控制太陽能板升降溫的實驗裝置，分析溫度變化對發電效率的實際影響。研究成果榮獲校內科展「團隊合作獎」及小論文比賽「優等」。</p>
+        </div>
+        <div class="project-card">
+          <h3>結合 LLM 與動態檢測技術之 PHP 記憶體安全漏洞（php2shell）分析、自動化 POC 驗證與資安加固架構</h3>
+          <span class="project-role">角色分工：漏洞原理分析、自動化驗證流程設計、資安加固評估</span>
+          <p>針對 PHP 底層記憶體安全漏洞進行研究，結合大型語言模型（LLM）輔助弱點程式碼分析與動態檢測技術，建構自動化 POC 漏洞驗證流程，並規劃對應的系統防護與加固方案。</p>
+        </div>
+        <div class="project-card">
+          <h3>物理動手做：六大經典物理實驗與試算表自動化實作</h3>
+          <span class="project-role">角色分工：實驗操作與誤差控制、數據處理、小組分工協作</span>
+          <p>運用 Google 試算表擴充功能與程式邏輯建置表單自動回覆與紀錄流程，並完成折射率、空氣柱共鳴、金屬比熱、透鏡成像、單雙狹縫及等電位線等六項實驗。在有限課堂時間內精準拆解步驟、排除器材突發狀況並降低量測誤差。</p>
+        </div>
+      </div>
+    </section>
   </div>
 
 </body>
